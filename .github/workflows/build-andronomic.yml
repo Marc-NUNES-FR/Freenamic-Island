@@ -17,7 +17,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: build-apple-${{ github.ref }}
+  group: build-andronomic-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -38,7 +38,7 @@ jobs:
           xcodebuild -version
 
       - name: Build (Debug, simulator)
-            run: |
+        run: |
           set -o pipefail
           xcodebuild build \
             -project AndronomicIsland.xcodeproj \
@@ -57,7 +57,7 @@ jobs:
           if-no-files-found: error
 
       - name: Archive (Release, unsigned)
-            run: |
+        run: |
           set -o pipefail
           xcodebuild archive \
             -project AndronomicIsland.xcodeproj \
@@ -69,7 +69,7 @@ jobs:
             2>&1 | tee build-archive.log | tail -n 30
 
       - name: Package unsigned IPA
-            run: |
+        run: |
           mkdir -p build/Payload
           cp -R "build/AndronomicIsland.xcarchive/Products/Applications/AndronomicIsland.app" build/Payload/
           cd build
