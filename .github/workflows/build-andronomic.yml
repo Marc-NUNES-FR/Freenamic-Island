@@ -4,12 +4,16 @@ on:
   push:
     branches: [main]
     paths:
-      - "apple/**"
-      - ".github/workflows/apple-build.yml"
+      - "AndronomicIsland/**"
+      - "AndronomicIslandWidget/**"
+      - "AndronomicIsland.xcodeproj/**"
+      - ".github/workflows/build-andronomic.yml"
   pull_request:
     paths:
-      - "apple/**"
-      - ".github/workflows/apple-build.yml"
+      - "AndronomicIsland/**"
+      - "AndronomicIslandWidget/**"
+      - "AndronomicIsland.xcodeproj/**"
+      - ".github/workflows/build-andronomic.yml"
   workflow_dispatch:
 
 concurrency:
@@ -34,8 +38,7 @@ jobs:
           xcodebuild -version
 
       - name: Build (Debug, simulator)
-        working-directory: apple
-        run: |
+            run: |
           set -o pipefail
           xcodebuild build \
             -project AndronomicIsland.xcodeproj \
@@ -54,8 +57,7 @@ jobs:
           if-no-files-found: error
 
       - name: Archive (Release, unsigned)
-        working-directory: apple
-        run: |
+            run: |
           set -o pipefail
           xcodebuild archive \
             -project AndronomicIsland.xcodeproj \
@@ -67,8 +69,7 @@ jobs:
             2>&1 | tee build-archive.log | tail -n 30
 
       - name: Package unsigned IPA
-        working-directory: apple
-        run: |
+            run: |
           mkdir -p build/Payload
           cp -R "build/AndronomicIsland.xcarchive/Products/Applications/AndronomicIsland.app" build/Payload/
           cd build
@@ -80,5 +81,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: AndronomicIsland-unsigned-ipa
-          path: apple/build/AndronomicIsland-unsigned.ipa
+          path: build/AndronomicIsland-unsigned.ipa
           if-no-files-found: error
