@@ -18,18 +18,19 @@ concurrency:
 jobs:
   build:
     name: Build & package (unsigned)
-    runs-on: macos-latest
-    timeout-minutes: 30
+    runs-on: macos-13
+    timeout-minutes: 40
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Show toolchain
+      - name: Select Xcode
         run: |
+          if [ -d /Applications/Xcode_15.2.app ]; then
+            sudo xcode-select -s /Applications/Xcode_15.2.app
+          fi
           xcodebuild -version
-          swift --version
-          xcrun simctl list runtimes | grep '^iOS' || true
 
       - name: Build (Debug, simulator)
         run: |
