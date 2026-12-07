@@ -26,6 +26,28 @@ Affichez des informations en direct dans la **Dynamic Island réelle** de votre 
 - **Bouton « Arrêter » natif** dans l'île (iOS 17+) via `LiveActivityIntent`, sans ouvrir l'app ; repli sur lien profond `freenamicisland://stop` en 16.2–16.4.
 - **iPhone sans Dynamic Island** : le système utilise automatiquement la présentation écran verrouillé fournie par le widget.
 
+## 🏝️ Andronomic Island — portage Apple de l'app Android
+
+Ce dépôt contient aussi **[`AndronomicIsland/`](AndronomicIsland.xcodeproj)**, la version iOS native
+(Swift + SwiftUI, ActivityKit / Live Activities) de l'app Android
+[Andronomic Island](https://github.com/Marc-NUNES-FR/Andonamic-island).
+
+Différences vs l'app Android (l'overlay système est impossible sur iOS) :
+
+| Module Android | Équivalent iOS (AndronomicIsland) |
+|---|---|
+| Minuteur | `Text(timerInterval:)` auto-actualisé, 0 budget de mise à jour |
+| Lecture en cours | Titre/artiste/pochette via `MPMediaPickerController` |
+| Batterie | Temps réel via notifications système |
+| Horloge | `Text(.time)` auto-actualisée |
+| Notifications des autres apps | ❌ Impossible sur iOS → remplacé par « Texte personnalisé » |
+
+Look « verre liquide » (`ultraThinMaterial`) sur les boutons de l'île étendue,
+accent « Verre » (#30B0C7) par défaut, liens profonds `andronic://`, bundle
+`fr.marcnunes.andronomicisland`. Ouvrez `AndronomicIsland.xcodeproj` (Xcode 15.2+).
+Le workflow **Build iOS (Andronomic Island)** publie un `.app` simulateur et une
+`.ipa` non signée à chaque modification de ces dossiers.
+
 ## 🛠 Stack technique
 
 | | |
