@@ -24,7 +24,7 @@ struct StopIslandActivityIntent: LiveActivityIntent {
     func perform() async throws -> some IntentResult {
         let activities = Activity<IslandAttributes>.activities
         if let target = activities.first(where: { $0.id == activityID }) {
-            await target.end(activity.content, dismissalPolicy: .immediate)
+            await target.end(target.content, dismissalPolicy: .immediate)
         } else {
             for activity in activities {
                 await activity.end(activity.content, dismissalPolicy: .immediate)

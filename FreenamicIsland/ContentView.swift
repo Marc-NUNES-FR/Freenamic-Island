@@ -13,6 +13,14 @@ struct ContentView: View {
             List {
                 Section {
                     statusRow
+                    HStack(spacing: 12) {
+                        IslandContentMenu(
+                            label: "Choisir le contenu de l'île…",
+                            systemImage: "slider.horizontal.3",
+                            onOpenModule: { selectedModule = $0 }
+                        )
+                        .font(.subheadline.weight(.semibold))
+                    }
                 } header: {
                     Text("Activité en direct")
                 }
@@ -41,6 +49,15 @@ struct ContentView: View {
                 }
             }
             .navigationTitle("Freenamic Island")
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    IslandContentMenu(
+                        label: "Contenu",
+                        systemImage: "square.grid.2x2.fill",
+                        onOpenModule: { selectedModule = $0 }
+                    )
+                }
+            }
             .sheet(item: $selectedModule) { module in
                 NavigationStack {
                     moduleView(for: module)
@@ -159,6 +176,85 @@ extension IslandModule: Identifiable {
 extension LiveActivityManager {
     func isShowing(module: IslandModule) -> Bool {
         currentActivity?.content.state.module == module
+    }
+}
+
+/// Menu rapide : choisir et lancer directement le contenu affiché dans l'île,
+/// sans passer par les formulaires détaillés.
+struct IslandContentMenu: View {
+    @EnvironmentObject private var themeStore: ThemeStore
+
+    var label: String
+    var systemImage: String
+    var onOpenModule: (IslandModule) -> Void
+
+    private let timerPresets = [1, 5, 10, 25, 45, 60]
+
+    var body: some View {
+        Menu {
+            Section("Minuteur") {
+                ForEach(timerPresets, id: \.self) { minutes in
+                    Button("\(minutes) min") {
+                        startTimer(minutes: minutes)
+                    }
+                }
+            }
+
+            Section("Musique") {
+                Button {
+                    onOpenModule(.music)
+                } label: {
+                    Label("Choisir un titre…", systemImage: "music.note.list")
+                }
+            }
+
+            Section("Divers") {
+                Button {
+                    startBattery()
+                } label: {
+                    Label("Batterie", systemImage: "battery.75percent")
+                }
+                Button {
+                    onOpenModule(.customText)
+                } label: {
+                    Label("Texte personnalisé…", systemImage: "text.bubble")
+                }
+            }
+
+            Section {
+                Button(role: .destructive) {
+                    Task { await LiveActivityManager.shared.endAll() }
+                } label: {
+                    Label("Arrêter l'activité", systemImage: "stop.fill")
+                }
+            }
+        } label: {
+            Label(label, systemImage: systemImage)
+        }
+    }
+
+    private func startTimer(minutes: Int) {
+        var state = IslandAttributes.ContentState.base(module: .timer, accentHex: themeStore.accentHex)
+        state.timerEnd = Date().addingTimeInterval(Double(minutes) * 60)
+        state.timerLabel = "Minuteur \(minutes) min"
+        Task {
+            await LiveActivityManager.shared.startActivity(named: IslandModule.timer.rawValue, state: state)
+        }
+    }
+
+    private func startBattery() {
+        UIDevice.current.isBatteryMonitoringEnabled = true
+        let device = UIDevice.current
+        var state = IslandAttributes.ContentState.base(module: .battery, accentHex: themeStore.accentHex)
+        if device.batteryState != .unknown, device.batteryLevel >= 0 {
+            state.batteryLevel = max(0, min(100, Int(round(device.batteryLevel * 100))))
+            state.batteryCharging = device.batteryState == .charging || device.batteryState == .full
+        }
+        Task {
+            let manager = LiveActivityManager.shared
+            await manager.startActivity(named: IslandModule.battery.rawValue, state: state)
+            manager.startBatteryMonitoring()
+        }
     }
 }
 

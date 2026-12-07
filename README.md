@@ -21,6 +21,7 @@ Affichez des informations en direct dans la **Dynamic Island réelle** de votre 
 - **Batterie** — niveau en temps réel, mis à jour via les notifications système `batteryLevelDidChange`.
 - **Texte personnalisé** — tapez un texte, il s'affiche dans l'île.
 - **Thème** — sélecteur de couleur d'accent (6 thèmes) appliqué à l'app et aux activités.
+- **Menus de contenu** — depuis la barre d'outils ou l'accueil, un menu permet de choisir et lancer directement le contenu de l'île (préréglages de minuteur, musique, batterie, texte) sans ouvrir les formulaires.
 - **UI conforme ActivityKit** — régions compactes (leading/trailing), minimale, étendue (leading/center/trailing/bottom) avec boutons d'action, + présentation écran verrouillé.
 - **Bouton « Arrêter » natif** dans l'île (iOS 17+) via `LiveActivityIntent`, sans ouvrir l'app ; repli sur lien profond `freenamicisland://stop` en 16.2–16.4.
 - **iPhone sans Dynamic Island** : le système utilise automatiquement la présentation écran verrouillé fournie par le widget.
