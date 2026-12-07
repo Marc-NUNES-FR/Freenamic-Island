@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620">
+  <defs>
+    <linearGradient id="ls" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2436"/>
+      <stop offset="0.6" stop-color="#101623"/>
+      <stop offset="1" stop-color="#05070c"/>
+    </linearGradient>
+    <linearGradient id="batt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#30D158"/>
+      <stop offset="1" stop-color="#0E7A33"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="620" rx="24" fill="url(#ls)"/>
+  <text x="450" y="52" font-family="-apple-system,Helvetica,Arial" font-size="16" font-weight="600" fill="#9a9aa0" text-anchor="middle">Écran verrouillé — aussi utilisé sans Dynamic Island</text>
+  <text x="450" y="150" font-family="-apple-system,Helvetica,Arial" font-size="76" font-weight="300" fill="#ffffff" text-anchor="middle">9:41</text>
+
+  <rect x="150" y="220" width="600" height="150" rx="30" fill="#2a2a2c" opacity="0.92"/>
+  <rect x="180" y="248" width="94" height="94" rx="20" fill="url(#batt)"/>
+  <text x="227" y="310" font-family="-apple-system,Helvetica,Arial" font-size="40" text-anchor="middle">&#9889;</text>
+  <text x="300" y="290" font-family="-apple-system,Helvetica,Arial" font-size="22" font-weight="600" fill="#ffffff">72 %</text>
+  <text x="300" y="318" font-family="-apple-system,Helvetica,Arial" font-size="16" fill="#b9b9bf">Batterie — Sur batterie</text>
+  <rect x="620" y="278" width="100" height="16" rx="8" fill="#3a3a3e"/>
+  <rect x="620" y="278" width="72" height="16" rx="8" fill="#30D158"/>
+
+  <text x="450" y="580" font-family="-apple-system,Helvetica,Arial" font-size="14" fill="#6f6f76" text-anchor="middle">Présentation verrouillée avec fond teinté par la couleur d'accent</text>
+</svg>
