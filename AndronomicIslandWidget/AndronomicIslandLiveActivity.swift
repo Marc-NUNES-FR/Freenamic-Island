@@ -192,12 +192,14 @@ struct TrailingValueView: View {
                     Image(systemName: "checkmark.circle.fill")
                         .font(.title3)
                         .foregroundStyle(accent)
-                        .frame(minWidth: 46, alignment: .trailing)
+                        .imageScale(.large)
+                        .frame(alignment: .trailing)
                 } else {
                     Text(end, style: .timer)
                         .font(.title3.monospacedDigit().weight(.semibold))
                         .foregroundStyle(accent)
-                        .frame(minWidth: 46, alignment: .trailing)
+                        .fixedSize()
+                        .frame(alignment: .trailing)
                 }
             } else {
                 EmptyView()
@@ -246,7 +248,7 @@ struct CompactTrailingView: View {
             if let end = state.timerEnd {
                 Text(end, style: .timer)
                     .font(.caption2.monospacedDigit().weight(.semibold))
-                    .frame(maxWidth: 44)
+                    .fixedSize()
             } else {
                 Image(systemName: "timer")
             }

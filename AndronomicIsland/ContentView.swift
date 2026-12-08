@@ -330,25 +330,29 @@ struct IslandPreviewView: View {
     @State private var jelly: CGFloat = 0
 
     var body: some View {
-        ZStack {
-            RoundedRectangle(cornerRadius: 18)
-                .fill(
-                    LinearGradient(
-                        colors: [Color(white: 0.08), Color(white: 0.02)],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
+        GeometryReader { geo in
+            ZStack {
+                RoundedRectangle(cornerRadius: 18)
+                    .fill(
+                        LinearGradient(
+                            colors: [Color(white: 0.08), Color(white: 0.02)],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
                     )
-                )
-                .frame(height: 150)
+                    .frame(height: mode == .expanded ? 165 : 115)
 
-            pill
+                pill(maxIslandWidth: geo.size.width * 0.9)
+            }
+            .frame(maxWidth: .infinity)
         }
+        .frame(height: 175)
         .frame(maxWidth: .infinity)
         .listRowBackground(Color.clear)
     }
 
     @ViewBuilder
-    private var pill: some View {
+    private func pill(maxIslandWidth: CGFloat) -> some View {
         switch mode {
         case .dot:
             Circle()
@@ -377,6 +381,7 @@ struct IslandPreviewView: View {
             .overlay {
                 Capsule().strokeBorder(Color.white.opacity(0.18), lineWidth: 1)
             }
+            .frame(maxWidth: maxIslandWidth)
             .scaleEffect(x: 1 + jelly, y: 1 - jelly * 0.6)
             .offset(x: dragOffset)
             .transition(.scale.combined(with: .opacity))
@@ -393,13 +398,12 @@ struct IslandPreviewView: View {
             }
         case .expanded:
             VStack(alignment: .leading, spacing: 10) {
-                HStack {
+                HStack(spacing: 8) {
                     Image(systemName: "timer")
                         .foregroundStyle(.teal)
                     Text("Minuteur 5 min")
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.white)
-                    Spacer()
                     Text("04:59")
                         .font(.system(.callout, design: .monospaced).weight(.semibold))
                         .foregroundStyle(.teal)
@@ -426,12 +430,12 @@ struct IslandPreviewView: View {
                 }
             }
             .padding(16)
-            .frame(maxWidth: .infinity, alignment: .leading)
             .background(Color.black, in: RoundedRectangle(cornerRadius: 28))
             .overlay {
                 RoundedRectangle(cornerRadius: 28)
                     .strokeBorder(Color.white.opacity(0.18), lineWidth: 1)
             }
+            .frame(maxWidth: maxIslandWidth)
             .transition(.scale(scale: 0.6).combined(with: .opacity))
             .onTapGesture {
                 withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) {
