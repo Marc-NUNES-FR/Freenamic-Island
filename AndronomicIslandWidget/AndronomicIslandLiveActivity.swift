@@ -55,6 +55,9 @@ struct AndronomicIslandLiveActivityWidget: Widget {
     private func title(for state: IslandAttributes.ContentState) -> String {
         switch state.module {
         case .timer:
+            if let end = state.timerEnd, end <= Date() {
+                return String(localized: "Terminé !")
+            }
             return state.timerLabel ?? String(localized: "Minuteur")
         case .music:
             return state.songTitle ?? String(localized: "Musique")
@@ -70,6 +73,9 @@ struct AndronomicIslandLiveActivityWidget: Widget {
     private func subtitle(for state: IslandAttributes.ContentState) -> String {
         switch state.module {
         case .timer:
+            if let end = state.timerEnd, end <= Date() {
+                return String(localized: "Compte à rebours terminé ✅")
+            }
             return String(localized: "En cours…")
         case .music:
             return state.songArtist ?? String(localized: "Artiste inconnu")
@@ -180,10 +186,17 @@ struct TrailingValueView: View {
         switch state.module {
         case .timer:
             if let end = state.timerEnd {
-                Text(end, style: .timer)
-                    .font(.title3.monospacedDigit().weight(.semibold))
-                    .foregroundStyle(accent)
-                    .frame(minWidth: 46, alignment: .trailing)
+                if end <= Date() {
+                    Image(systemName: "checkmark.circle.fill")
+                        .font(.title3)
+                        .foregroundStyle(accent)
+                        .frame(minWidth: 46, alignment: .trailing)
+                } else {
+                    Text(end, style: .timer)
+                        .font(.title3.monospacedDigit().weight(.semibold))
+                        .foregroundStyle(accent)
+                        .frame(minWidth: 46, alignment: .trailing)
+                }
             } else {
                 EmptyView()
             }
@@ -202,6 +215,14 @@ struct TrailingValueView: View {
             Text(Date(), style: .time)
                 .font(.title3.monospacedDigit().weight(.semibold))
                 .foregroundStyle(accent)
+        case .music:
+            HStack(spacing: 3) {
+                ForEach([10, 16, 7, 13], id: \.self) { barHeight in
+                    Capsule()
+                        .fill(accent)
+                        .frame(width: 3, height: CGFloat(barHeight))
+                }
+            }
         default:
             Image(systemName: state.module.symbolName)
                 .font(.title3)
@@ -259,6 +280,9 @@ struct ExpandedControls: View {
                 .tint(.red)
                 .buttonStyle(.bordered)
                 .background(.ultraThinMaterial, in: Capsule())
+                .overlay {
+                    Capsule().strokeBorder(Color.white.opacity(0.22), lineWidth: 1)
+                }
             } else {
                 Link(destination: URL(string: "andronic://stop")!) {
                     Label(String(localized: "Arrêter"), systemImage: "stop.fill")
@@ -267,6 +291,9 @@ struct ExpandedControls: View {
                 .tint(.red)
                 .buttonStyle(.bordered)
                 .background(.ultraThinMaterial, in: Capsule())
+                .overlay {
+                    Capsule().strokeBorder(Color.white.opacity(0.22), lineWidth: 1)
+                }
             }
 
             Link(destination: URL(string: "andronic://module/\(context.state.module.rawValue)")!) {
@@ -275,6 +302,9 @@ struct ExpandedControls: View {
             }
             .buttonStyle(.bordered)
             .background(.ultraThinMaterial, in: Capsule())
+            .overlay {
+                Capsule().strokeBorder(Color.white.opacity(0.22), lineWidth: 1)
+            }
 
             Spacer(minLength: 0)
         }

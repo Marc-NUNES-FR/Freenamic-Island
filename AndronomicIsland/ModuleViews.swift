@@ -88,7 +88,7 @@ struct TimerModuleView: View {
         state.timerEnd = endDate
         state.timerLabel = label.isEmpty ? nil : label
         Task {
-            await LiveActivityManager.shared.startActivity(named: IslandModule.timer.rawValue, state: state)
+            await LiveActivityManager.shared.startActivity(named: IslandModule.timer.rawValue, state: state, staleDate: endDate)
             dismiss()
         }
     }

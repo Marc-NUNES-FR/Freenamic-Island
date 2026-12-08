@@ -42,9 +42,21 @@ Différences vs l'app Android (l'overlay système est impossible sur iOS) :
 | Horloge | `Text(.time)` auto-actualisée |
 | Notifications des autres apps | ❌ Impossible sur iOS → remplacé par « Texte personnalisé » |
 
-Look « verre liquide » (`ultraThinMaterial`) sur les boutons de l'île étendue,
-accent « Verre » (#30B0C7) par défaut, liens profonds `andronic://`, bundle
-`fr.marcnunes.andronomicisland`. Ouvrez `AndronomicIsland.xcodeproj` (Xcode 15.2+).
+Look « verre liquide » (`ultraThinMaterial` + liserés spéculaires, égaliseur
+musique), accent « Verre » (#30B0C7) par défaut, liens profonds `andronic://`,
+bundle `fr.marcnunes.andronomicisland`.
+
+Fidélité à la dernière version Android :
+
+- **Aperçu interactif** dans l'app : recréation des gestes Android — appui
+  simple = déployer/réduire, **triple-appui = point 16 dp**, **double-appui sur
+  le point = restaurer**, glissement avec effet **jelly stretch** (la vraie
+  Dynamic Island n'accepte pas de gestes personnalisés, c'est donc une démo).
+- **Minuteur « Terminé ! »** : `staleDate` positionnée à la fin du compte à
+  rebours, l'île bascule automatiquement sur l'état terminé (✓ + libellé),
+  comme la vibration de fin Android.
+
+Ouvrez `AndronomicIsland.xcodeproj` (Xcode 15.2+).
 Le workflow **Build iOS (Andronomic Island)** publie un `.app` simulateur et une
 `.ipa` non signée à chaque modification de ces dossiers.
 

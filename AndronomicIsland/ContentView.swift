@@ -26,6 +26,14 @@ struct ContentView: View {
                 }
 
                 Section {
+                    IslandPreviewView()
+                } header: {
+                    Text("Aperçu interactif")
+                } footer: {
+                    Text("Démo des gestes de la version Android : appui simple = déployer/réduire, triple-appui = point, double-appui sur le point = restaurer. Glissez la pilule pour l'effet jelly.")
+                }
+
+                Section {
                     ForEach(IslandModule.allCases, id: \.self) { module in
                         Button {
                             selectedModule = module
@@ -244,10 +252,11 @@ struct IslandContentMenu: View {
 
     private func startTimer(minutes: Int) {
         var state = IslandAttributes.ContentState.base(module: .timer, accentHex: themeStore.accentHex)
-        state.timerEnd = Date().addingTimeInterval(Double(minutes) * 60)
+        let end = Date().addingTimeInterval(Double(minutes) * 60)
+        state.timerEnd = end
         state.timerLabel = "Minuteur \(minutes) min"
         Task {
-            await LiveActivityManager.shared.startActivity(named: IslandModule.timer.rawValue, state: state)
+            await LiveActivityManager.shared.startActivity(named: IslandModule.timer.rawValue, state: state, staleDate: end)
         }
     }
 
@@ -303,5 +312,147 @@ struct ThemePickerView: View {
             }
         }
         .padding(.vertical, 4)
+    }
+}
+
+/// Recréation des gestes et de la physique de la version Android
+/// (point 16 dp, jelly stretch, déploiement) dans un aperçu interactif :
+/// la vraie Live Activity iOS ne permet pas les gestes personnalisés.
+struct IslandPreviewView: View {
+    private enum PreviewMode {
+        case compact
+        case expanded
+        case dot
+    }
+
+    @State private var mode: PreviewMode = .compact
+    @State private var dragOffset: CGFloat = 0
+    @State private var jelly: CGFloat = 0
+
+    var body: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 18)
+                .fill(
+                    LinearGradient(
+                        colors: [Color(white: 0.08), Color(white: 0.02)],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
+                .frame(height: 150)
+
+            pill
+        }
+        .frame(maxWidth: .infinity)
+        .listRowBackground(Color.clear)
+    }
+
+    @ViewBuilder
+    private var pill: some View {
+        switch mode {
+        case .dot:
+            Circle()
+                .fill(Color.black)
+                .frame(width: 16, height: 16)
+                .overlay {
+                    Circle().strokeBorder(Color.white.opacity(0.35), lineWidth: 1)
+                }
+                .transition(.scale.combined(with: .opacity))
+                .onTapGesture(count: 2) {
+                    withAnimation(.spring(response: 0.35, dampingFraction: 0.6)) {
+                        mode = .compact
+                    }
+                }
+        case .compact:
+            HStack(spacing: 10) {
+                Image(systemName: "timer")
+                    .foregroundStyle(.teal)
+                Text("04:59")
+                    .font(.system(.callout, design: .monospaced).weight(.semibold))
+                    .foregroundStyle(.white)
+            }
+            .padding(.horizontal, 18)
+            .padding(.vertical, 12)
+            .background(Color.black, in: Capsule())
+            .overlay {
+                Capsule().strokeBorder(Color.white.opacity(0.18), lineWidth: 1)
+            }
+            .scaleEffect(x: 1 + jelly, y: 1 - jelly * 0.6)
+            .offset(x: dragOffset)
+            .transition(.scale.combined(with: .opacity))
+            .gesture(jellyDrag)
+            .onTapGesture {
+                withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) {
+                    mode = .expanded
+                }
+            }
+            .onTapGesture(count: 3) {
+                withAnimation(.spring(response: 0.35, dampingFraction: 0.6)) {
+                    mode = .dot
+                }
+            }
+        case .expanded:
+            VStack(alignment: .leading, spacing: 10) {
+                HStack {
+                    Image(systemName: "timer")
+                        .foregroundStyle(.teal)
+                    Text("Minuteur 5 min")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.white)
+                    Spacer()
+                    Text("04:59")
+                        .font(.system(.callout, design: .monospaced).weight(.semibold))
+                        .foregroundStyle(.teal)
+                }
+                HStack(spacing: 8) {
+                    Label("Arrêter", systemImage: "stop.fill")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.red)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 6)
+                        .background(.ultraThinMaterial, in: Capsule())
+                        .overlay {
+                            Capsule().strokeBorder(Color.white.opacity(0.22), lineWidth: 1)
+                        }
+                    Label("Réduire", systemImage: "arrow.down.right.and.arrow.up.left")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 6)
+                        .background(.ultraThinMaterial, in: Capsule())
+                        .overlay {
+                            Capsule().strokeBorder(Color.white.opacity(0.22), lineWidth: 1)
+                        }
+                }
+            }
+            .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color.black, in: RoundedRectangle(cornerRadius: 28))
+            .overlay {
+                RoundedRectangle(cornerRadius: 28)
+                    .strokeBorder(Color.white.opacity(0.18), lineWidth: 1)
+            }
+            .transition(.scale(scale: 0.6).combined(with: .opacity))
+            .onTapGesture {
+                withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) {
+                    mode = .compact
+                }
+            }
+        }
+    }
+
+    private var jellyDrag: some Gesture {
+        DragGesture()
+            .onChanged { value in
+                dragOffset = value.translation.width * 0.4
+                let speed = abs(value.predictedEndTranslation.width - value.translation.width)
+                jelly = min(0.25, speed / 3000)
+            }
+            .onEnded { _ in
+                withAnimation(.spring(response: 0.4, dampingFraction: 0.5)) {
+                    dragOffset = 0
+                    jelly = 0
+                }
+            }
     }
 }

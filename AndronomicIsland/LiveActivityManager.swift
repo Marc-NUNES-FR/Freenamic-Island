@@ -29,7 +29,9 @@ final class LiveActivityManager: ObservableObject {
     }
 
     /// Arrête toute activité existante puis démarre le module demandé.
-    func startActivity(named name: String, state: IslandAttributes.ContentState) async {
+    /// `staleDate` permet au système de re-rendre l'île à une échéance
+    /// (utilisé par le minuteur pour afficher « Terminé ! »).
+    func startActivity(named name: String, state: IslandAttributes.ContentState, staleDate: Date? = nil) async {
         guard areActivitiesEnabled else {
             lastErrorMessage = String(localized: "Les activités en direct sont désactivées dans Réglages.")
             return
@@ -38,7 +40,7 @@ final class LiveActivityManager: ObservableObject {
         do {
             let activity = try Activity.request(
                 attributes: IslandAttributes(activityName: name),
-                content: ActivityContent(state: state, staleDate: nil)
+                content: ActivityContent(state: state, staleDate: staleDate)
             )
             activeActivityID = activity.id
             lastErrorMessage = nil
