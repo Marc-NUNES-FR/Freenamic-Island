@@ -130,6 +130,8 @@ struct LockScreenIslandView: View {
             return state.songTitle ?? String(localized: "Musique")
         case .battery:
             return String(localized: "Batterie")
+        case .clock:
+            return String(localized: "Horloge")
         case .customText:
             return state.customText ?? ""
         }
