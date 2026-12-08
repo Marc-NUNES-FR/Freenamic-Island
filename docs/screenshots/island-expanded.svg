@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620">
+  <defs>
+    <linearGradient id="wall2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b2b30"/>
+      <stop offset="1" stop-color="#121215"/>
+    </linearGradient>
+    <linearGradient id="art" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF5470"/>
+      <stop offset="1" stop-color="#7A0F26"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="620" rx="24" fill="url(#wall2)"/>
+  <text x="450" y="52" font-family="-apple-system,Helvetica,Arial" font-size="16" font-weight="600" fill="#9a9aa0" text-anchor="middle">UI étendue — module Musique</text>
+
+  <rect x="90" y="100" width="720" height="420" rx="80" fill="#000000" stroke="#2c2c30" stroke-width="1.5"/>
+
+  <rect x="150" y="170" width="84" height="84" rx="20" fill="url(#art)"/>
+  <text x="192" y="228" font-family="-apple-system,Helvetica,Arial" font-size="38" fill="#ffffff" text-anchor="middle">&#9835;</text>
+
+  <text x="270" y="204" font-family="-apple-system,Helvetica,Arial" font-size="24" font-weight="700" fill="#ffffff">Nuages blancs</text>
+  <text x="270" y="234" font-family="-apple-system,Helvetica,Arial" font-size="17" fill="#a8a8ae">Marc</text>
+
+  <text x="740" y="228" font-family="SF Mono,Menlo,monospace" font-size="34" font-weight="600" fill="#FF375F" text-anchor="end">&#9835;</text>
+
+  <g font-family="-apple-system,Helvetica,Arial" font-size="17" font-weight="600">
+    <rect x="150" y="380" width="150" height="52" rx="26" fill="#1c1c1e" stroke="#3a3a3e"/>
+    <text x="196" y="412" fill="#FF453A">&#9632; Arrêter</text>
+    <rect x="316" y="380" width="150" height="52" rx="26" fill="#1c1c1e" stroke="#3a3a3e"/>
+    <text x="352" y="412" fill="#0A84FF">&#8599; Ouvrir</text>
+  </g>
+
+  <text x="450" y="580" font-family="-apple-system,Helvetica,Arial" font-size="14" fill="#6f6f76" text-anchor="middle">Boutons d'action : arrêt natif via LiveActivityIntent (iOS 17+) ou lien profond</text>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="920" viewBox="0 0 460 920">
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF5470"/>
+      <stop offset="1" stop-color="#C2183B"/>
+    </linearGradient>
+    <clipPath id="screen"><rect x="10" y="10" width="440" height="900" rx="44"/></clipPath>
+  </defs>
+  <rect x="0" y="0" width="460" height="920" rx="52" fill="#0b0b0d"/>
+  <g clip-path="url(#screen)">
+    <rect x="10" y="10" width="440" height="900" fill="#f2f2f7"/>
+    <rect x="10" y="10" width="440" height="120" fill="url(#accent)"/>
+    <text x="230" y="70" font-family="-apple-system,Helvetica,Arial" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">Freenamic Island</text>
+    <text x="230" y="96" font-family="-apple-system,Helvetica,Arial" font-size="13" fill="#ffd4dc" text-anchor="middle">Activités en direct</text>
+
+    <rect x="26" y="140" width="408" height="64" rx="14" fill="#ffffff"/>
+    <circle cx="58" cy="172" r="14" fill="#30C85E"/>
+    <text x="84" y="167" font-family="-apple-system,Helvetica,Arial" font-size="15" font-weight="600" fill="#111">Un module est actif dans l'île</text>
+    <text x="84" y="187" font-family="-apple-system,Helvetica,Arial" font-size="12" fill="#8a8a8e">Activités en direct autorisées</text>
+    <text x="416" y="177" font-family="-apple-system,Helvetica,Arial" font-size="13" font-weight="600" fill="#FF375F" text-anchor="end">Arrêter</text>
+
+    <text x="26" y="248" font-family="-apple-system,Helvetica,Arial" font-size="13" font-weight="600" fill="#8a8a8e">MODULES</text>
+
+    <g font-family="-apple-system,Helvetica,Arial">
+      <rect x="26" y="260" width="408" height="68" rx="14" fill="#ffffff"/>
+      <rect x="40" y="274" width="40" height="40" rx="10" fill="#FF375F" opacity="0.16"/>
+      <text x="60" y="301" font-size="18" text-anchor="middle" fill="#FF375F">&#9201;</text>
+      <text x="96" y="290" font-size="15" font-weight="600" fill="#111">Minuteur</text>
+      <text x="96" y="310" font-size="12" fill="#8a8a8e">Compte à rebours auto-actualisé</text>
+      <text x="418" y="300" font-size="13" fill="#c0c0c4" text-anchor="end">&#8250;</text>
+
+      <rect x="26" y="338" width="408" height="68" rx="14" fill="#ffffff"/>
+      <rect x="40" y="352" width="40" height="40" rx="10" fill="#FF375F" opacity="0.16"/>
+      <text x="60" y="379" font-size="18" text-anchor="middle" fill="#FF375F">&#9835;</text>
+      <text x="96" y="368" font-size="15" font-weight="600" fill="#111">Musique</text>
+      <text x="96" y="388" font-size="12" fill="#8a8a8e">Titre, artiste et pochette</text>
+      <text x="418" y="378" font-size="13" fill="#c0c0c4" text-anchor="end">&#8250;</text>
+
+      <rect x="26" y="416" width="408" height="68" rx="14" fill="#ffffff"/>
+      <rect x="40" y="430" width="40" height="40" rx="10" fill="#FF375F" opacity="0.16"/>
+      <text x="60" y="457" font-size="18" text-anchor="middle" fill="#FF375F">&#128267;</text>
+      <text x="96" y="446" font-size="15" font-weight="600" fill="#111">Batterie</text>
+      <text x="96" y="466" font-size="12" fill="#8a8a8e">Niveau de batterie en temps réel</text>
+      <text x="418" y="456" font-size="13" fill="#c0c0c4" text-anchor="end">&#8250;</text>
+
+      <rect x="26" y="494" width="408" height="68" rx="14" fill="#ffffff"/>
+      <rect x="40" y="508" width="40" height="40" rx="10" fill="#FF375F" opacity="0.16"/>
+      <text x="60" y="535" font-size="18" text-anchor="middle" fill="#FF375F">&#128172;</text>
+      <text x="96" y="524" font-size="15" font-weight="600" fill="#111">Texte personnalisé</text>
+      <text x="96" y="544" font-size="12" fill="#8a8a8e">Afficher un texte libre dans l'île</text>
+      <text x="418" y="534" font-size="13" fill="#c0c0c4" text-anchor="end">&#8250;</text>
+    </g>
+
+    <text x="26" y="606" font-family="-apple-system,Helvetica,Arial" font-size="13" font-weight="600" fill="#8a8a8e">THÈME</text>
+    <g>
+      <circle cx="56"  cy="646" r="20" fill="#FF375F"/>
+      <circle cx="56"  cy="646" r="24" fill="none" stroke="#111" stroke-width="2"/>
+      <circle cx="118" cy="646" r="20" fill="#0A84FF"/>
+      <circle cx="180" cy="646" r="20" fill="#30D158"/>
+      <circle cx="242" cy="646" r="20" fill="#FFD60A"/>
+      <circle cx="304" cy="646" r="20" fill="#BF5AF2"/>
+      <circle cx="366" cy="646" r="20" fill="#98989D"/>
+    </g>
+    <text x="26" y="704" font-family="-apple-system,Helvetica,Arial" font-size="12" fill="#8a8a8e">La couleur s'applique à l'interface et aux prochaines activités.</text>
+
+    <rect x="26" y="740" width="408" height="70" rx="14" fill="#ffffff"/>
+    <text x="44" y="768" font-family="-apple-system,Helvetica,Arial" font-size="15" font-weight="600" fill="#111">Minuteur</text>
+    <text x="44" y="790" font-family="-apple-system,Helvetica,Arial" font-size="13" fill="#8a8a8e">Durée : 5 min</text>
+    <rect x="290" y="756" width="128" height="38" rx="19" fill="#FF375F" opacity="0.15"/>
+    <text x="354" y="780" font-family="-apple-system,Helvetica,Arial" font-size="14" font-weight="600" fill="#FF375F" text-anchor="middle">Lancer</text>
+  </g>
+</svg>
